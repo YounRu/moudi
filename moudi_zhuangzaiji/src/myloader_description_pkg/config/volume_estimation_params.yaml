@@ -1,0 +1,37 @@
+# 点云滤波参数
+# 车身体积坐标范围（以车顶激光雷达为原点，坐标系方向与车坐标系方向相同）
+x_car_max: 4.5
+x_car_min: -3.5
+y_car_max: 1.5
+y_car_min: -1.5
+z_car_max: 0.2
+z_car_min: -3.1
+
+# gazebo参数
+# 车生成位姿（以rear_base为原点，世界坐标系下）
+x: -9
+y: 20.459
+z: 1.675
+roll: 0
+pitch: 0
+yaw: 1.57
+
+
+volume_estimation_params:
+  ros__parameters:
+    # 激光雷达话题名（速腾360雷达通常输出的点云话题）
+    lidar_topic: "/lidar_helios_cloud/points" 
+    # 定位姿态阈值（车身姿态偏差允许范围）
+    position_tolerance: 0.2    # 位置偏差
+    orientation_tolerance: 5.0 # 角度偏差（度）
+    # 点云滤波参数
+    DBSCAN_eps: 5        # DBSCAN邻域半径（米）
+    DBSCAN_min_points: 100 # DBSCAN形成簇的最小点数（米）
+    z_min: -3.5      # 地面以下点云过滤（米）
+    z_max: 1      # 过高点云过滤（米）
+    # 料仓平面初始参数
+    silo_params:
+      compartment_x: 16 # 料仓的长度，即在x轴方向的长度，数值上等于pile_back_dist + pile_length + pile_front_dist
+      compartment_y: 6 # 料仓的宽度，即在y轴方向的长度，数值上等于pile_left_dist + pile_width + pile_right_dist
+      compartment_x_dist: 20 # 料仓的左上角，在装载机坐标系中，x轴方向的数值
+      compartment_y_dist: 2.8 # 料仓的左上角，在装载机坐标系中，y轴方向的数值

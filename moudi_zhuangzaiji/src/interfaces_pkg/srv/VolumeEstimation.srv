@@ -1,0 +1,16 @@
+# 请求：任务名称
+string task_name                    # （默认为"volume_estimation"）
+---
+# 响应
+bool success                        # 估算是否成功
+float64 volume                      # 料堆体积（单位：立方米）
+geometry_msgs/Point32 center_point  # 料堆中心点
+float64 width                       # 料堆宽度
+float64 length                      # 料堆长度
+float64 height                      # 料堆高度，最高处距离地面的距离
+float64 front_distance              # 料堆距离，料堆距离料仓门口的最短距离
+float64 back_distance               # 料堆距离，料堆距离料仓后面一堵墙的最短距离
+float64 left_distance               # 料堆距离，料堆距离料仓左边墙壁的最短距离
+float64 right_distance              # 料堆距离，料堆距离料仓右边墙壁的最短距离
+builtin_interfaces/Time stamp       # 估算时间戳
+string error_msg                    # 错误信息

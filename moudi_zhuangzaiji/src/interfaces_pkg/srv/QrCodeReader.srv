@@ -1,0 +1,14 @@
+# 请求：触发二维码识别
+int32 camera_id                 # 摄像头编号，默认1（驾驶室右侧摄像头）
+---
+# 响应：识别结果+解析后的饲料信息+状态/错误信息
+bool success                    # 识别是否成功
+string raw_qr_content           # 原始二维码内容（如"helinyimu-20260104-corn-hebei-other_info"）
+# 解析后的结构化饲料信息（对应二维码各字段）
+string brand                    # 品牌/牧场名（如helinyimu）
+string production_date          # 生产日期（如20260104）
+string feed_type                # 饲料类型（如corn）
+string origin                   # 产地（如hebei）
+string other_info               # 其他补充信息（如other_info）
+builtin_interfaces/Time stamp   # 识别时间戳
+string error_msg                # 错误信息（识别失败时填充，如"未检测到二维码"）

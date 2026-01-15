@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <!-- ========================  摄像头  ======================== -->
+    <xacro:macro name="camera" params="prefix1 parent x_offset y_offset z_offset roll_offset pitch_offset yaw_offset">
+
+        <link name="camera_${prefix1}">
+            <inertial>
+                <mass value="0.1"/> <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.05 0.05 0.05"/>
+                </geometry>
+            </visual>
+        </link>
+
+        <joint name="vehicle_blue_to_camera_${prefix1}" type="fixed">
+            <parent link="${parent}"/> 
+            <child link="camera_${prefix1}"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="${roll_offset} ${pitch_offset} ${yaw_offset}"/>
+        </joint>
+
+        <gazebo reference="vehicle_blue_to_camera_${prefix1}">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="camera_${prefix1}">
+            <visual>
+                <material>
+                    <ambient>0.1 0.1 0.1 1</ambient>
+                    <diffuse>0.15 0.15 0.15 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+            </visual>
+
+            <sensor name="camera_${prefix1}" type="camera">
+                <pose>0.026 0 0 0 0 0</pose>
+                <topic>camera_${prefix1}</topic>
+                <visualize>true</visualize>
+                <always_on>1</always_on>
+                <update_rate>1</update_rate>
+                <camera name="intel_realsense_r200">
+                    <horizontal_fov>1.05</horizontal_fov>
+                    <image>
+                        <format>R8G8B8</format>
+                        <!-- 1080P -->
+                        <!-- <width>1920</width>
+                        <height>1080</height> -->
+                        <!-- 4K -->
+                        <width>3840</width>
+                        <height>2160</height>
+                    </image>
+                    <clip>
+                        <near>0.1</near>
+                        <far>100.0</far>
+                    </clip>
+                </camera>
+                <frame_id>camera_${prefix1}</frame_id>
+                <gz_frame_id>camera_${prefix1}</gz_frame_id>
+            </sensor>
+        </gazebo>
+
+    </xacro:macro>
+
+</robot>

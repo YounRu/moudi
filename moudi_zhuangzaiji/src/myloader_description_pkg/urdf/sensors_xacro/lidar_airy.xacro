@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <!-- ========================  半球型激光雷达  ======================== -->
+    <xacro:macro name="lidar_airy" params="prefix1 x_offset y_offset z_offset roll_offset pitch_offset yaw_offset">
+
+        <link name="${prefix1}_lidar_airy_link">
+            <inertial>
+                <mass value="0.1"/> <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 -0.08914" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="0.01" length="0.03"/>
+                </geometry>
+            </visual>
+            <visual>
+                <origin xyz="0 0 -0.07414" rpy="0 0 0"/>
+                <geometry>
+                    <sphere radius="0.01"/>
+                </geometry>
+            </visual>
+        </link>
+
+        <joint name="vehicle_blue_to_${prefix1}_lidar_airy" type="fixed">
+            <parent link="lidar_helios_link"/> 
+            <child link="${prefix1}_lidar_airy_link"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="${roll_offset} ${pitch_offset} ${yaw_offset}"/>
+        </joint>
+
+        <gazebo reference="vehicle_blue_to_${prefix1}_lidar_airy">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="${prefix1}_lidar_airy_link">
+            <visual>
+                <material>
+                    <ambient>0.1 0.1 0.1 1</ambient>
+                    <diffuse>0.15 0.15 0.15 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+            </visual>
+
+            <sensor name="${prefix1}_lidar_airy" type="gpu_lidar">
+                <pose>0 0 0.025 0 0 0</pose>
+                <topic>${prefix1}_lidar_airy_cloud</topic>
+                <update_rate>1</update_rate>
+                <ray>
+                    <scan>
+                        <horizontal>
+                            <samples>900</samples>
+                            <resolution>1</resolution>
+                            <min_angle>0</min_angle>
+                            <max_angle>6.2831853</max_angle>   <!-- 360° -->
+                        </horizontal>
+                        <vertical>
+                            <samples>96</samples>
+                            <resolution>1</resolution>
+                            <min_angle>0</min_angle>
+                            <max_angle>1.571</max_angle>      <!-- 90° -->
+                        </vertical>
+                    </scan>
+                    <range>
+                        <min>0.2</min>
+                        <max>60.0</max>
+                        <resolution>0.001</resolution>
+                    </range>
+                </ray>
+                <always_on>1</always_on>
+                <visualize>true</visualize>
+                <gz_frame_id>${prefix1}_lidar_airy_link</gz_frame_id>
+            </sensor>
+        </gazebo>
+
+    </xacro:macro>
+
+</robot>
