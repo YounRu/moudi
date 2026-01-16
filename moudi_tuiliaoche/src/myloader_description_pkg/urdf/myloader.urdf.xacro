@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<robot name="agri_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <xacro:include filename="base_chassis.xacro" />
+    <xacro:include filename="actuators.xacro" />
+    <xacro:include filename="sensors_xacro/lidar_helios.xacro" />
+    <xacro:include filename="sensors_xacro/lidar_airy.xacro" />
+    <xacro:include filename="sensors_xacro/rtk.xacro" />
+    <xacro:include filename="sensors_xacro/millimeter.xacro" />
+    <xacro:include filename="sensors_xacro/ultrasonic.xacro" />
+
+    <xacro:base />
+    <xacro:front_base x_offset="0.625" y_offset="0" z_offset="0.05" />
+    <xacro:forefront_base x_offset="0.475" y_offset="0" z_offset="-0.05" />
+    <xacro:rear_base x_offset="-0.6" y_offset="0" z_offset="0.05" />
+    <xacro:driving_room x_offset="-0.125" y_offset="0" z_offset="0.76" />
+
+    <xacro:steer prefix1="left" x_offset="0.625" y_offset="0.495" z_offset="-0.15" limit_lower="-${pi/2}" limit_upper="${pi/2}" />
+    <xacro:steer prefix1="right" x_offset="0.625" y_offset="-0.495" z_offset="-0.15" limit_lower="-${pi/2}" limit_upper="${pi/2}" />
+    <xacro:wheel_module prefix1="left" prefix2="front" x_offset="0" y_offset="0" z_offset="-0.3" parent="left_steer" />
+    <xacro:wheel_module prefix1="right" prefix2="front" x_offset="0" y_offset="0" z_offset="-0.3" parent="right_steer" />
+    <xacro:wheel_module prefix1="left" prefix2="rear" x_offset="-0.625" y_offset="0.495" z_offset="-0.45" parent="base" />
+    <xacro:wheel_module prefix1="right" prefix2="rear" x_offset="-0.625" y_offset="-0.495" z_offset="-0.45" parent="base" />
+
+    <xacro:arm_one x_offset="0.175" y_offset="-0.55" z_offset="0" ori_x_offset="0" ori_y_offset="-0.5" ori_z_offset="0" limit_lower="-0.5" limit_upper="0.5" />
+    <xacro:arm_two x_offset="0" y_offset="-1" z_offset="0" ori_x_offset="0" ori_y_offset="0" ori_z_offset="0.5" limit_lower="-0.5" limit_upper="0.5" />
+
+    <xacro:lidar_helios x_offset="0.05" y_offset="0" z_offset="0.7735" />
+    <xacro:lidar_airy x_offset="-0.8" y_offset="-0.42" z_offset="-0.46" roll_offset="0" pitch_offset="-1.571" yaw_offset="0" />
+    <xacro:rtk x_offset="0.5" y_offset="0" z_offset="0" />
+
+
+    <xacro:millimeter x_offset="1.35" y_offset="0" z_offset="-1.7635" />
+
+    <xacro:ultrasonic prefix1="40" x_offset="-0.35" y_offset="0.55" z_offset="-1.5335" yaw_offset="1.5708" />
+    <xacro:ultrasonic prefix1="41" x_offset="-0.8" y_offset="0.4" z_offset="-1.5335" yaw_offset="3.1416" />
+    <xacro:ultrasonic prefix1="42" x_offset="-0.8" y_offset="-0.4" z_offset="-1.5335" yaw_offset="3.1416" />
+    <xacro:ultrasonic prefix1="43" x_offset="-0.35" y_offset="-0.55" z_offset="-1.5335" yaw_offset="-1.5708" />
+
+
+
+    <!-- ========================  model插件  ======================== -->
+    <gazebo>
+        <plugin filename="ignition-gazebo-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+            <model_name>vehicle_blue</model_name>
+            <topic>pose</topic>
+            <use_pose_vector_msg>1</use_pose_vector_msg>
+        </plugin>
+
+        <plugin filename="ignition-gazebo-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <model_name>vehicle_blue</model_name>
+            <topic>joint_states</topic>
+        </plugin>
+
+        <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+            <dimensions>3</dimensions>
+            <odom_publish_frequency>1000</odom_publish_frequency>
+        </plugin>
+    </gazebo>
+
+
+
+</robot>

@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <!-- ========================  推杆1  ======================== -->
+    <xacro:macro name="arm_one" params="x_offset y_offset z_offset ori_x_offset ori_y_offset ori_z_offset limit_lower limit_upper">
+
+        <link name="arm_one">
+            <inertial>
+                <mass value="5.0"/>
+                <inertia ixx="1.4104" ixy="0" ixz="0" iyy="1.5187" iyz="0" izz="1.4104"/>
+            </inertial>
+            <visual>
+                <origin xyz="${ori_x_offset} ${ori_y_offset} ${ori_z_offset}" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder radius="0.05" length="1.0"/>
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="${ori_x_offset} ${ori_y_offset} ${ori_z_offset}" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder radius="0.05" length="1.0"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="forefront_base_2_arm_one" type="revolute">
+            <parent link="forefront_base"/>
+            <child link="arm_one"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/> 
+            <axis xyz="1 0 0"/>
+            <limit lower="${limit_lower}" upper="${limit_upper}" velocity="1.0" effort="25000000000"/>
+        </joint>
+
+        <gazebo reference="arm_one">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+        <gazebo>
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+            </plugin>
+            <plugin
+                filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+                <joint_name>forefront_base_2_arm_one</joint_name>
+                <topic>arm_one_joint</topic>
+                <use_velocity_commands>1</use_velocity_commands>
+            </plugin>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  推杆2  ======================== -->
+    <xacro:macro name="arm_two" params="x_offset y_offset z_offset ori_x_offset ori_y_offset ori_z_offset limit_lower limit_upper">
+
+        <link name="arm_one_two_bridge">
+            <inertial>
+                <mass value="5.0"/>
+                <inertia ixx="1.4104" ixy="0" ixz="0" iyy="1.4104" iyz="0" izz="1.4104"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <sphere radius="0.05"/>
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <sphere radius="0.05"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="arm_one_2_arm_one_two_bridge" type="revolute">
+            <parent link="arm_one"/>
+            <child link="arm_one_two_bridge"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/> 
+            <axis xyz="1 0 0"/>
+            <limit lower="${limit_lower}" upper="${limit_upper}" velocity="1.0" effort="25000000000"/>
+        </joint>
+
+        <gazebo reference="arm_one_two_bridge">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+        <gazebo>
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+            </plugin>
+            <plugin
+                filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+                <joint_name>arm_one_2_arm_one_two_bridge</joint_name>
+                <topic>arm_one_two_bridge_joint</topic>
+                <use_velocity_commands>1</use_velocity_commands>
+            </plugin>
+        </gazebo>
+
+        <link name="arm_two">
+            <inertial>
+                <mass value="5.0"/>
+                <inertia ixx="1.4104" ixy="0" ixz="0" iyy="1.5187" iyz="0" izz="1.4104"/>
+            </inertial>
+            <visual>
+                <origin xyz="${ori_x_offset} ${ori_y_offset} ${ori_z_offset}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="0.05" length="1.0"/>
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="${ori_x_offset} ${ori_y_offset} ${ori_z_offset}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="0.05" length="1.0"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="arm_one_two_bridge_2_arm_two" type="revolute">
+            <parent link="arm_one_two_bridge"/>
+            <child link="arm_two"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/> 
+            <axis xyz="1 0 0"/>
+            <limit lower="${limit_lower}" upper="${limit_upper}" velocity="1.0" effort="25000000000"/>
+        </joint>
+
+        <gazebo reference="arm_two">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+        <gazebo>
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+            </plugin>
+            <plugin
+                filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+                <joint_name>arm_one_two_bridge_2_arm_two</joint_name>
+                <topic>arm_two_joint</topic>
+                <use_velocity_commands>1</use_velocity_commands>
+            </plugin>
+        </gazebo>
+
+    </xacro:macro>
+
+
+</robot>

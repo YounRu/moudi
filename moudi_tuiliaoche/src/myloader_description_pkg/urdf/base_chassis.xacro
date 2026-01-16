@@ -1,0 +1,326 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+    <!-- ========================  底盘  ======================== -->
+    <xacro:macro name="base">
+
+        <link name="base">
+            <inertial>
+                <mass value="5"/>
+                <inertia ixx="0.126164" ixy="0" ixz="0" iyy="0.416519" iyz="0" izz="0.481014"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.65 1.1 0.6"/>
+                </geometry>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.65 1.1 0.6"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <gazebo reference="base">
+            <canonical_link>true</canonical_link>
+            <self_collide>true</self_collide>
+            <enable_dynamic_lumping>false</enable_dynamic_lumping>
+            <preserveFixedJoint>true</preserveFixedJoint>
+            <is_static>false</is_static>
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+    </xacro:macro>
+
+    <!-- ========================  前部底盘  ======================== -->
+    <xacro:macro name="front_base" params="x_offset y_offset z_offset">
+
+        <link name="front_base">
+            <inertial>
+                <mass value="5"/>
+                <inertia ixx="0.126164" ixy="0" ixz="0" iyy="0.416519" iyz="0" izz="0.481014"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.6 1.1 0.5"/>
+                </geometry>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.6 1.1 0.5"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="base_2_front_base" type="fixed">
+            <parent link="base"/>
+            <child link="front_base"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+        </joint>
+
+        <gazebo reference="base_2_front_base">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="front_base">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  最前部底盘  ======================== -->
+    <xacro:macro name="forefront_base" params="x_offset y_offset z_offset">
+
+        <link name="forefront_base">
+            <inertial>
+                <mass value="5"/>
+                <inertia ixx="0.126164" ixy="0" ixz="0" iyy="0.416519" iyz="0" izz="0.481014"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.35 1.1 0.6"/>
+                </geometry>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.35 1.1 0.6"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="front_base_2_forefront_base" type="fixed">
+            <parent link="front_base"/>
+            <child link="forefront_base"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+        </joint>
+
+        <gazebo reference="front_base_2_forefront_base">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="forefront_base">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  后部底盘  ======================== -->
+    <xacro:macro name="rear_base" params="x_offset y_offset z_offset">
+
+        <link name="rear_base">
+            <inertial>
+                <mass value="5"/>
+                <inertia ixx="0.126164" ixy="0" ixz="0" iyy="0.416519" iyz="0" izz="0.481014"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.55 1.1 0.5"/>
+                </geometry>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.55 1.1 0.5"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="base_2_rear_base" type="fixed">
+            <parent link="base"/>
+            <child link="rear_base"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+        </joint>
+
+        <gazebo reference="base_2_rear_base">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="rear_base">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  驾驶室  ======================== -->
+    <xacro:macro name="driving_room" params="x_offset y_offset z_offset">
+
+        <link name="driving_room">
+            <inertial>
+                <mass value="8.0"/>
+                <inertia ixx="0.126164" ixy="0" ixz="0" iyy="0.416519" iyz="0" izz="0.481014"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="1.5 1.1 0.92"/>
+                </geometry>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="1.5 1.1 0.92"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="base_2_driving_room" type="fixed">
+            <parent link="base"/>
+            <child link="driving_room"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+        </joint>
+
+        <gazebo reference="base_2_driving_room">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="driving_room">
+            <visual>
+                <material>
+                    <ambient>0.5 0.5 1.0 1</ambient>
+                    <diffuse>0.5 0.5 1.0 1</diffuse>
+                    <specular>0.0 0.0 1.0 1</specular>
+                </material>
+            </visual>
+
+            <sensor name="imu_sensor" type="imu">
+                <pose>0 0 0 0 0 0</pose>
+                <always_on>1</always_on>
+                <update_rate>1</update_rate>
+                <visualize>true</visualize>
+                <topic>imu</topic>
+                <frame_id>imu_frame</frame_id>
+                <gz_frame_id>imu_frame</gz_frame_id>
+            </sensor>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  车轮转向关节  ======================== -->
+    <xacro:macro name="steer" params="prefix1 x_offset y_offset z_offset limit_lower limit_upper">
+
+        <link name="${prefix1}_steer">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.02" length="0.1"/>
+                </geometry>
+            </visual>
+            <inertial>
+                <mass value="2.0"/>
+                <inertia ixx="0.145833" ixy="0" ixz="0" iyy="0.145833" iyz="0" izz="0.125"/>
+            </inertial>
+        </link>
+
+        <joint name="${prefix1}_steer_joint" type="revolute">
+            <parent link="base"/> 
+            <child link="${prefix1}_steer"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+            <axis xyz="0 0 1"/>
+            <limit lower="${limit_lower}" upper="${limit_upper}" velocity="1.0" effort="25000000000"/>
+        </joint>
+
+        <gazebo reference="${prefix1}_steer">
+            <visual>
+                <material>
+                    <ambient>0.1 0.1 0.1 1</ambient>
+                    <diffuse>0.15 0.15 0.15 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+        <gazebo>
+            <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+            <plugin
+                filename="gz-sim-joint-position-controller-system"
+                name="gz::sim::systems::JointPositionController">
+                <joint_name>${prefix1}_steer_joint</joint_name>
+                <topic>${prefix1}_steer_angle_pos</topic>
+                <use_velocity_commands>1</use_velocity_commands>
+            </plugin>
+        </gazebo>
+
+    </xacro:macro>
+
+
+    <!-- ========================  车轮  ======================== -->
+    <xacro:macro name="wheel_module" params="prefix1 prefix2 x_offset y_offset z_offset parent">
+
+        <link name="${prefix1}_${prefix2}_wheel">
+            <visual>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder radius="0.25" length="0.13"/>
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder radius="0.25" length="0.13"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <mass value="2.0"/>
+                <inertia ixx="0.145833" ixy="0" ixz="0" iyy="0.145833" iyz="0" izz="0.125"/>
+            </inertial>
+        </link>
+
+        <joint name="${prefix1}_${prefix2}_wheel_joint" type="continuous">
+            <parent link="${parent}"/> 
+            <child link="${prefix1}_${prefix2}_wheel"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/> 
+        </joint>
+
+        <gazebo reference="${prefix1}_${prefix2}_wheel">
+            <mu1 value="0.5"/>
+            <mu2 value="1.0"/>
+            <fdir1 value="0 0 1"/>
+            <visual>
+                <material>
+                    <ambient>0.1 0.1 0.1 1</ambient>
+                    <diffuse>0.15 0.15 0.15 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+            </visual>
+        </gazebo>
+
+        <gazebo>
+            <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+                <joint_name>${prefix1}_${prefix2}_wheel_joint</joint_name>
+                <use_force_commands>true</use_force_commands>
+                <p_gain>10</p_gain>
+                <i_gain>0.01</i_gain>
+                <topic>${prefix1}_${prefix2}_wheel_vel</topic>
+            </plugin>
+        </gazebo>
+
+    </xacro:macro>
+
+
+</robot>

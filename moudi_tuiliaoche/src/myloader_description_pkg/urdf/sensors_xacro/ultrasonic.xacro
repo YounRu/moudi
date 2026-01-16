@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <!-- ========================  超声波雷达  ======================== -->
+    <xacro:macro name="ultrasonic" params="prefix1 x_offset y_offset z_offset yaw_offset">
+
+        <link name="ultrasonic_${prefix1}_link">
+            <inertial>
+                <mass value="0.1"/> <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+            </inertial>
+            <visual>
+                <geometry>
+                    <box size="0.05 0.05 0.05"/>
+                </geometry>
+            </visual>
+        </link>
+
+        <joint name="vehicle_blue_to_ultrasonic_${prefix1}" type="fixed">
+            <parent link="lidar_helios_link"/> 
+            <child link="ultrasonic_${prefix1}_link"/>
+            <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 ${yaw_offset}"/>
+        </joint>
+
+        <gazebo reference="vehicle_blue_to_ultrasonic_${prefix1}">
+            <preserveFixedJoint>true</preserveFixedJoint>
+        </gazebo>
+
+        <gazebo reference="ultrasonic_${prefix1}_link">
+            <visual>
+                <material>
+                    <ambient>0.0 0.8 0.0 1</ambient>
+                    <diffuse>0.0 1.0 0.0 1</diffuse>
+                    <specular>0.5 0.5 0.5 1</specular>
+                </material>
+            </visual>
+
+            <sensor name="ultrasonic_${prefix1}" type="gpu_lidar">
+                <pose>0.025 0 0 0 0 0</pose>
+                <topic>ultrasonic_${prefix1}_lidar_cloud</topic>
+                <update_rate>1</update_rate>
+                <ray>
+                    <scan>
+                        <horizontal>
+                            <samples>100</samples>
+                            <resolution>1</resolution>
+                            <min_angle>-0.8727</min_angle>
+                            <max_angle>0.8727</max_angle>
+                        </horizontal>
+                        <vertical>
+                            <samples>120</samples>
+                            <resolution>1</resolution>
+                            <min_angle>-1.0472</min_angle>
+                            <max_angle>1.0472</max_angle>
+                        </vertical>
+                    </scan>
+                    <range>
+                        <min>0.2</min>
+                        <max>5.0</max>
+                        <resolution>0.001</resolution>
+                    </range>
+                </ray>
+                <always_on>1</always_on>
+                <visualize>true</visualize>
+                <gz_frame_id>ultrasonic_${prefix1}_link</gz_frame_id>
+            </sensor>
+        </gazebo>
+
+    </xacro:macro>
+
+</robot>
